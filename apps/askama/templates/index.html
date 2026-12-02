@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Todos — askama{% endblock %}
+
+{% block content %}
+  <h1>Todos</h1>
+  <p><a href="/todos/new">+ New todo</a></p>
+
+  {% if todos.is_empty() %}
+    <p class="muted">Nothing here yet.</p>
+  {% else %}
+    <ul>
+      {% for todo in todos %}
+        <li class="todo">
+          <a href="/todos/{{ todo.id }}" class="{% if todo.completed %}done{% endif %}">
+            {{ todo.title }}
+          </a>
+          <a href="/todos/{{ todo.id }}/edit">edit</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

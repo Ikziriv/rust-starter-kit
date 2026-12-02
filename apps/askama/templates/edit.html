@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Edit — {{ todo.title }}{% endblock %}
+
+{% block content %}
+  <h1>Edit todo</h1>
+
+  <form method="post" action="/todos/{{ todo.id }}">
+    <label>Title
+      <input type="text" name="title" value="{{ todo.title }}" required>
+    </label>
+    <label>Description
+      <textarea name="description" rows="3">{{ description }}</textarea>
+    </label>
+    <div class="actions">
+      <button type="submit">Save</button>
+      <a href="/todos/{{ todo.id }}">Cancel</a>
+    </div>
+  </form>
+
+  <div class="actions">
+    <form method="post" action="/todos/{{ todo.id }}/toggle">
+      <button type="submit">
+        {% if todo.completed %}Mark as not done{% else %}Mark as done{% endif %}
+      </button>
+    </form>
+    <form method="post" action="/todos/{{ todo.id }}/delete">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+{% endblock %}

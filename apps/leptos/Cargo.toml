@@ -1,0 +1,54 @@
+# Leptos is a full-stack Rust framework (SSR + WASM hydration).
+#
+# This crate is deliberately NOT part of the top-level workspace: it needs the
+# `cargo-leptos` CLI and a `wasm32-unknown-unknown` target, and its `ssr` vs
+# `hydrate` feature unification conflicts with the plain binary apps.
+#
+# Run it from this directory with:  cargo leptos watch
+# See README.md for setup and the one-time toolchain install.
+#
+# NOTE: this example targets Leptos 0.7. If your installed `cargo-leptos` is
+# newer, generate the canonical template (`cargo leptos new`) and port over the
+# `domain` wiring shown in src/app.rs — the pattern is identical.
+
+[workspace]
+
+[package]
+name = "leptos-app"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+domain = { path = "../../domain" }
+leptos = { version = "0.7" }
+leptos_axum = { version = "0.7", optional = true }
+axum = { version = "0.7", optional = true }
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["serde"] }
+console_error_panic_hook = "0.1"
+wasm-bindgen = "0.2"
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+http = { version = "1", optional = true }
+
+[features]
+hydrate = ["leptos/hydrate"]
+ssr = [
+    "dep:leptos_axum",
+    "dep:axum",
+    "dep:tower-http",
+    "dep:http",
+    "leptos/ssr",
+]
+
+[package.metadata.leptos]
+name = "leptos-app"
+output-name = "leptos_app"
+site-addr = "127.0.0.1:3003"
+reload-port = 3004
+site-root = "target/site"
+site-pkg-dir = "pkg"
+assets-dir = "style"
+style-file = "style/main.css"

@@ -1,0 +1,17 @@
+[package]
+name = "askama-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Server-rendered HTML CRUD with axum + askama templates."
+
+[dependencies]
+domain = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+askama = { workspace = true }
+serde = { workspace = true }
+uuid = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

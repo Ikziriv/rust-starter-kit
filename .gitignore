@@ -1,0 +1,23 @@
+# ---- Rust ----
+# `target/` (no leading slash) matches the folder at ANY depth, so this covers
+# the root workspace target and the standalone apps/leptos/target.
+target/
+
+# ---- Node / SvelteKit ----
+node_modules/
+.svelte-kit/
+.vite/
+build/
+dist/
+
+# ---- Environment ----
+.env
+.env.*
+!.env.example
+
+# ---- Editors / OS ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
